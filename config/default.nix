@@ -134,6 +134,15 @@
       }
     end
     vim.opt.clipboard = 'unnamedplus'
+
+    -- LSP semantic tokens (priority 125) otherwise paint @lsp.type.string over
+    -- treesitter language injections (priority 100), hiding e.g. SQL in F# strings.
+    -- Treesitter already highlights strings via @string.
+    local function clear_lsp_string()
+      vim.api.nvim_set_hl(0, '@lsp.type.string', {})
+    end
+    clear_lsp_string()
+    vim.api.nvim_create_autocmd('ColorScheme', { callback = clear_lsp_string })
   '';
 
   extraPackages = with pkgs; [
